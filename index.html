@@ -29,7 +29,9 @@ body{font:400 1.0625rem/1.55 Saira,"Segoe UI",system-ui,sans-serif;color:var(--n
 .facts p{font-size:1.125rem;color:var(--body)}
 .facts b{color:var(--navy);font-weight:650}
 
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);padding-block:clamp(2rem,5vw,4rem) 5rem;align-items:start}
+main{padding-block:clamp(2rem,5vw,4rem) 5rem}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:2.2rem clamp(2rem,6vw,5rem);align-items:start}
+.submit{grid-column:1}
 h3,legend{font-size:1.4rem;font-weight:700;font-stretch:88%;line-height:1.25}
 fieldset{border:0;padding:0;min-width:0}
 legend{padding:0}
@@ -50,27 +52,34 @@ button{font:inherit;cursor:pointer;color:inherit}
 .quiet{background:none;border:0;padding:.6rem .1rem;text-decoration:underline;text-underline-offset:3px;font-weight:550}
 .add{margin-top:1rem;width:100%;padding:.75rem;border:1.5px dashed #56708a;border-radius:4px;background:none;font-weight:600}
 .add:hover{background:#fff}
-.send{margin-top:2.2rem;width:100%;padding:.95rem;border:0;border-radius:4px;background:var(--orange);color:var(--navy);font-size:1.25rem;font-weight:750;font-stretch:90%}
+.send{width:100%;padding:.95rem;border:0;border-radius:4px;background:var(--orange);color:var(--navy);font-size:1.25rem;font-weight:750;font-stretch:90%}
 .send:hover{background:#ff6a2b}
 .send:disabled{opacity:.6;cursor:default}
-.error{margin-top:1rem;padding:.75rem 1rem;background:#fff;border-left:5px solid var(--red);color:#8d1522;font-weight:550}
+.error{margin-bottom:1rem;padding:.75rem 1rem;background:#fff;border-left:5px solid var(--red);color:#8d1522;font-weight:550}
 .trap{position:absolute;left:-9999px}
 
 /* Your line: a sweater for everyone in the group */
-aside{position:sticky;top:1.5rem}
+aside{position:sticky;top:1.5rem;grid-column:2;grid-row:1/span 2}
 .line{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:.9rem;margin-top:1rem}
-.line button{display:block;width:100%;padding:0;border:0;background:none;border-radius:6px}
+.pick{display:grid;grid-template-columns:1fr 1fr;margin-top:.45rem}
+.pick button{padding:.45rem .1rem;min-height:2.75rem;border:1.5px solid #7089a0;background:#fff;font-weight:600;font-size:1rem;font-stretch:88%}
+.pick button:first-child{border-radius:4px 0 0 4px;border-right:0}
+.pick button:last-child{border-radius:0 4px 4px 0}
+.pick button:focus-visible{position:relative;z-index:1}
+.pick .h[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pick .o[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .line svg{display:block;width:100%;height:auto}
 .habs{--shirt:var(--red);--band:var(--blue);--trim:#fff}
 .oil{--shirt:var(--navy);--band:var(--orange);--trim:#fff}
+.blank{--shirt:#fff;--band:#c9d6e1;--trim:#8399ad;--ink:var(--navy);--edge:#7089a0}
 .total{margin-top:1.4rem;padding-top:1rem;border-top:3px solid var(--navy);display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:1.5rem;font-stretch:88%}
 aside .hint{font-size:1rem;margin-top:.5rem}
 
-.done{grid-column:1/-1;max-width:44rem}
+.done{max-width:44rem}
 .done h2{font-size:clamp(2.4rem,6vw,4rem);font-stretch:75%;font-weight:800;line-height:1}
 .done p{margin-top:1rem;font-size:1.15rem}
 .done .add{width:auto;padding-inline:1.4rem;margin-top:1.6rem}
-@media (max-width:52rem){main{grid-template-columns:1fr}aside{position:static}.line{grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr))}}
+@media (max-width:52rem){form{grid-template-columns:1fr;grid-template-rows:none}aside{position:static;grid-column:1;grid-row:auto}.line{grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr))}}
 @media (max-width:30rem){.guest{grid-template-columns:1fr 1fr}.guest .quiet{grid-column:1/-1;justify-self:start;padding-block:.1rem}}
 @media (prefers-reduced-motion:no-preference){.line li.new{animation:on .28s ease-out}@keyframes on{from{transform:translateX(2.5rem);opacity:0}}}
 </style>
@@ -93,6 +102,7 @@ aside .hint{font-size:1rem;margin-top:.5rem}
 
 <main class="wrap">
   <form id="form" novalidate>
+    <div>
     <fieldset>
       <legend>Your name</legend>
       <div class="pair">
@@ -114,18 +124,20 @@ aside .hint{font-size:1rem;margin-top:.5rem}
       <div id="guests"></div>
       <button type="button" class="add" id="add">Add a person</button>
     </fieldset>
-    <label class="trap" aria-hidden="true">Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
-    <p class="error" id="error" role="alert" hidden></p>
-    <button class="send" id="send">Send RSVP</button>
-  </form>
-
+    </div>
   <aside id="aside" aria-labelledby="lineup">
-    <h3 id="lineup">Your line</h3>
+    <h3 id="lineup">Who's cheering for who?</h3>
+    <p class="hint">Pick a sweater for each person. Not sure about someone? Leave theirs blank.</p>
     <ul class="line" id="line"></ul>
     <p class="total" aria-live="polite"><span id="count"></span><span id="cost"></span></p>
     <p class="hint">Payment is tracked person by person. If you're paying for someone else, tell James whose $10 it covers.</p>
-    <p class="hint">Wrong sweater? Tap it to switch sides. That part's just for fun.</p>
   </aside>
+    <div class="submit">
+    <label class="trap" aria-hidden="true">Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+    <p class="error" id="error" role="alert" hidden></p>
+    <button class="send" id="send">Send RSVP</button>
+    </div>
+  </form>
 
   <section class="done" id="done" tabindex="-1" hidden>
     <h2 id="doneTitle"></h2>
@@ -139,7 +151,8 @@ aside .hint{font-size:1rem;margin-top:.5rem}
 <script>
 const PRICE = 10, MAX_GUESTS = 50;
 const $ = id => document.getElementById(id);
-const sides = new WeakMap(); // which sweater each person is wearing
+const teams = new WeakMap(); // each person's pick, 'Habs' or 'Oilers', keyed by their last name box
+const look = team => ({ Habs: 'habs', Oilers: 'oil' })[team] || 'blank';
 let lastCount = 1;
 
 const val = el => el.value.trim().replace(/\s+/g, ' ');
@@ -161,16 +174,16 @@ function sweater(name, number) {
   const svg = el('svg', { viewBox: '0 0 160 150', 'aria-hidden': 'true' });
   const body = 'M58 8Q80 18 102 8L126 18L156 92L128 103L120 82V144H40V82L32 103L4 92L34 18Z';
   svg.append(
-    el('path', { d: body, fill: 'var(--shirt)' }),
+    el('path', { d: body, fill: 'var(--shirt)', stroke: 'var(--edge,none)', 'stroke-width': 1.5 }),
     el('path', { d: 'M40 112H120V130H40Z', fill: 'var(--band)' }),
     el('path', { d: 'M40 110H120M40 132H120', stroke: 'var(--trim)', 'stroke-width': 4 }),
     el('path', { d: 'M11 75L38 86L32 103L4 92ZM149 75L122 86L128 103L156 92Z', fill: 'var(--band)' }),
     el('path', { d: 'M58 8Q80 18 102 8', fill: 'none', stroke: 'var(--trim)', 'stroke-width': 5 })
   );
   const label = name.toLocaleUpperCase();
-  const t = el('text', { x: 80, y: 40, fill: '#fff', 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, style: 'font-stretch:75%' }, label);
+  const t = el('text', { x: 80, y: 40, fill: 'var(--ink,#fff)', 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, style: 'font-stretch:75%' }, label);
   if (label.length > 8) { t.setAttribute('textLength', 74); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-  svg.append(t, el('text', { x: 80, y: 96, fill: '#fff', 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 800, style: 'font-stretch:75%' }, String(number)));
+  svg.append(t, el('text', { x: 80, y: 96, fill: 'var(--ink,#fff)', 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 800, style: 'font-stretch:75%' }, String(number)));
   return svg;
 }
 
@@ -179,19 +192,30 @@ function draw() {
   $('bring').hidden = $('aside').hidden = !going;
   const group = people();
   $('line').replaceChildren(...group.map(([f, l], i) => {
-    if (!sides.has(l)) sides.set(l, i % 2 ? 'habs' : 'oil');
     const li = document.createElement('li');
     if (group.length > lastCount && i === group.length - 1) li.className = 'new';
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = sides.get(l);
-    b.setAttribute('aria-label', 'Switch sweater for ' + ((val(f) + ' ' + val(l)).trim() || (i ? 'guest ' + i : 'you')));
-    b.onclick = () => {
-      sides.set(l, sides.get(l) === 'oil' ? 'habs' : 'oil');
-      b.className = sides.get(l);
+    const who = (val(f) + ' ' + val(l)).trim() || (i ? 'guest ' + i : 'you');
+    const pick = document.createElement('div');
+    pick.className = 'pick';
+    pick.setAttribute('role', 'group');
+    pick.setAttribute('aria-label', 'Team for ' + who);
+    const shirt = document.createElement('div');
+    const buttons = ['Habs', 'Oilers'].map(team => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = team === 'Habs' ? 'h' : 'o';
+      b.textContent = team;
+      b.onclick = () => { teams.set(l, teams.get(l) === team ? '' : team); wear(); };
+      return b;
+    });
+    const wear = () => {
+      shirt.className = look(teams.get(l));
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(teams.get(l) === b.textContent)));
     };
-    b.append(sweater(val(l) || val(f) || (i ? 'Guest' : 'You'), i + 1));
-    li.append(b);
+    wear();
+    shirt.append(sweater(val(l) || val(f) || (i ? 'Guest' : 'You'), i + 1));
+    pick.append(...buttons);
+    li.append(shirt, pick);
     return li;
   }));
   lastCount = group.length;
@@ -245,7 +269,7 @@ function check() {
 $('form').onsubmit = async e => {
   e.preventDefault();
   if (!check()) return;
-  const [me, ...guests] = people().map(([f, l]) => ({ first: val(f), last: val(l) }));
+  const [me, ...guests] = people().map(([f, l]) => ({ first: val(f), last: val(l), team: teams.get(l) || '' }));
   const going = coming();
   $('send').disabled = true;
   $('send').textContent = 'Sending your RSVP…';
@@ -264,7 +288,7 @@ $('form').onsubmit = async e => {
                  : 'We have ' + n + ' people down for the game: ' + [me, ...guests].map(p => p.first + ' ' + p.last).join(', ') + '. That comes to $' + n * PRICE + ', or $' + PRICE + ' each.')
       : "We have you down as not coming. If that changes, send another RSVP with the same name.";
     $('donePay').hidden = !going;
-    $('form').hidden = $('aside').hidden = true;
+    $('form').hidden = true;
     $('done').hidden = false;
     $('done').focus();
     $('done').scrollIntoView({ block: 'center' });
