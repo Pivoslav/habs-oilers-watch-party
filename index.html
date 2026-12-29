@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habs at Oilers watch party</title>
+<meta name="description" content="Saturday, January 30, 2027 at Commonwealth Stadium. $10 per person. RSVP for yourself and anyone you're bringing.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#041e42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='19' rx='14' ry='7' fill='%23041e42'/%3E%3Cellipse cx='16' cy='14' rx='14' ry='7' fill='%23365a86'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Saira;src:url(fonts/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:Saira;src:url(fonts/saira-ext.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+:root{--navy:#041e42;--orange:#fc4c02;--red:#af1e2d;--blue:#1d3f94;--ice:#e6eff5;--line:#9db2c4;--body:#33475f}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:400 1.0625rem/1.55 Saira,"Segoe UI",system-ui,sans-serif;color:var(--navy);background:var(--ice)}
+.wrap{max-width:68rem;margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+
+/* Hero: the two sides of centre ice */
+.ice{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--red) 50%,var(--navy) 50%);color:#fff}
+.ice svg{position:absolute;inset:0;width:100%;height:100%}
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;font-weight:800;font-stretch:62%;font-size:clamp(5rem,21.5vw,18.5rem);line-height:.8;padding-block:clamp(3rem,8vw,6.5rem);letter-spacing:-.01em}
+.match span{text-align:center}
+.match .at{position:absolute;left:50%;top:50%;translate:-50% -50%;width:2.6em;height:2.6em;border-radius:50%;background:#fff;color:var(--navy);font-size:clamp(1.15rem,3.2vw,2.5rem);font-stretch:85%;font-weight:700;display:grid;place-items:center;line-height:1;letter-spacing:0;padding-bottom:.12em}
+.facts{background:#fff;border-bottom:6px solid var(--blue)}
+.facts .wrap{display:flex;flex-wrap:wrap;gap:.4rem 3rem;align-items:baseline;justify-content:space-between;padding-block:1.5rem}
+.facts h2{font-size:clamp(1.5rem,3.4vw,2.15rem);font-stretch:85%;font-weight:700;line-height:1.15;text-wrap:balance}
+.facts p{font-size:1.125rem;color:var(--body)}
+.facts b{color:var(--navy);font-weight:650}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);padding-block:clamp(2rem,5vw,4rem) 5rem;align-items:start}
+h3,legend{font-size:1.4rem;font-weight:700;font-stretch:88%;line-height:1.25}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+fieldset+fieldset{margin-top:2.2rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.7rem}
+label{display:block;font-weight:550;font-size:1rem}
+input[type=text]{display:block;width:100%;font:inherit;font-size:1.0625rem;color:inherit;padding:.6rem .75rem;margin-top:.2rem;border:1.5px solid #7089a0;border-radius:4px;background:#fff}
+input[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choice label{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.choice span{display:block;padding:.8rem 1rem;border:1.5px solid #7089a0;border-radius:4px;background:#fff;text-align:center}
+.choice input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.choice input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.hint{color:var(--body);margin-top:.25rem}
+.guest{display:grid;grid-template-columns:1fr 1fr auto;gap:.75rem;align-items:end;margin-top:.9rem}
+button{font:inherit;cursor:pointer;color:inherit}
+.quiet{background:none;border:0;padding:.6rem .1rem;text-decoration:underline;text-underline-offset:3px;font-weight:550}
+.add{margin-top:1rem;width:100%;padding:.75rem;border:1.5px dashed #56708a;border-radius:4px;background:none;font-weight:600}
+.add:hover{background:#fff}
+.send{margin-top:2.2rem;width:100%;padding:.95rem;border:0;border-radius:4px;background:var(--orange);color:var(--navy);font-size:1.25rem;font-weight:750;font-stretch:90%}
+.send:hover{background:#ff6a2b}
+.send:disabled{opacity:.6;cursor:default}
+.error{margin-top:1rem;padding:.75rem 1rem;background:#fff;border-left:5px solid var(--red);color:#8d1522;font-weight:550}
+.trap{position:absolute;left:-9999px}
+
+/* Your line: a sweater for everyone in the group */
+aside{position:sticky;top:1.5rem}
+.line{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:.9rem;margin-top:1rem}
+.line button{display:block;width:100%;padding:0;border:0;background:none;border-radius:6px}
+.line svg{display:block;width:100%;height:auto}
+.habs{--shirt:var(--red);--band:var(--blue);--trim:#fff}
+.oil{--shirt:var(--navy);--band:var(--orange);--trim:#fff}
+.total{margin-top:1.4rem;padding-top:1rem;border-top:3px solid var(--navy);display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:1.5rem;font-stretch:88%}
+aside .hint{font-size:1rem;margin-top:.5rem}
+
+.done{grid-column:1/-1;max-width:44rem}
+.done h2{font-size:clamp(2.4rem,6vw,4rem);font-stretch:75%;font-weight:800;line-height:1}
+.done p{margin-top:1rem;font-size:1.15rem}
+.done .add{width:auto;padding-inline:1.4rem;margin-top:1.6rem}
+@media (max-width:52rem){main{grid-template-columns:1fr}aside{position:static}.line{grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr))}}
+@media (max-width:30rem){.guest{grid-template-columns:1fr 1fr}.guest .quiet{grid-column:1/-1;justify-self:start;padding-block:.1rem}}
+@media (prefers-reduced-motion:no-preference){.line li.new{animation:on .28s ease-out}@keyframes on{from{transform:translateX(2.5rem);opacity:0}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ice">
+    <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff">
+      <circle cx="600" cy="250" r="190" stroke-width="5" opacity=".5"/>
+      <path d="M600 0V500" stroke-width="10"/>
+      <path d="M130 0V500M1070 0V500" stroke-width="5" opacity=".25"/>
+    </svg>
+    <h1 class="match" aria-label="Habs at Oilers watch party"><span aria-hidden="true">Habs</span><span aria-hidden="true">Oilers</span><span class="at" aria-hidden="true">at</span></h1>
+  </div>
+  <div class="facts"><div class="wrap">
+    <h2>Watch party at Commonwealth Stadium</h2>
+    <p><b>Saturday, January 30, 2027</b><br>Puck drop 5:00 pm, <b>$10 per person</b></p>
+  </div></div>
+</header>
+
+<main class="wrap">
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Your name</legend>
+      <div class="pair">
+        <label>First name<input type="text" id="first" autocomplete="given-name" maxlength="60"></label>
+        <label>Last name<input type="text" id="last" autocomplete="family-name" maxlength="60"></label>
+      </div>
+      <p class="hint">Already sent one? Use the same name and your new answer replaces the old one.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Are you coming?</legend>
+      <div class="pair choice">
+        <label><input type="radio" name="coming" value="yes" checked><span>I'm in</span></label>
+        <label><input type="radio" name="coming" value="no"><span>Can't make it</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="bring">
+      <legend>Who are you bringing?</legend>
+      <p class="hint">Add as many people as you like. If they send their own RSVP, they're still only counted once.</p>
+      <div id="guests"></div>
+      <button type="button" class="add" id="add">Add a person</button>
+    </fieldset>
+    <label class="trap" aria-hidden="true">Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+    <p class="error" id="error" role="alert" hidden></p>
+    <button class="send" id="send">Send RSVP</button>
+  </form>
+
+  <aside id="aside" aria-labelledby="lineup">
+    <h3 id="lineup">Your line</h3>
+    <ul class="line" id="line"></ul>
+    <p class="total" aria-live="polite"><span id="count"></span><span id="cost"></span></p>
+    <p class="hint">Payment is tracked person by person. If you're paying for someone else, tell the organizer whose $10 it covers.</p>
+    <p class="hint">Wrong sweater? Tap it to switch sides. That part's just for fun.</p>
+  </aside>
+
+  <section class="done" id="done" tabindex="-1" hidden>
+    <h2 id="doneTitle"></h2>
+    <p id="doneText"></p>
+    <p id="donePay">Pay the organizer whichever way works for you.</p>
+    <button type="button" class="add" id="again">Change this RSVP</button>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+const PRICE = 10, MAX_GUESTS = 50;
+const $ = id => document.getElementById(id);
+const sides = new WeakMap(); // which sweater each person is wearing
+let lastCount = 1;
+
+const val = el => el.value.trim().replace(/\s+/g, ' ');
+const coming = () => document.querySelector('[name=coming]:checked').value === 'yes';
+const rows = () => [...$('guests').children];
+const inputs = row => row.querySelectorAll('input');
+const people = () => [[$('first'), $('last')], ...rows().map(r => [...inputs(r)])];
+const key = (a, b) => (a + ' ' + b).normalize('NFD').toLowerCase().replace(/\p{M}/gu, '')
+  .replace(/['’‘`.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+function sweater(name, number) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in at) n.setAttribute(k, at[k]);
+    if (text) n.textContent = text;
+    return n;
+  };
+  const svg = el('svg', { viewBox: '0 0 160 150', 'aria-hidden': 'true' });
+  const body = 'M58 8Q80 18 102 8L126 18L156 92L128 103L120 82V144H40V82L32 103L4 92L34 18Z';
+  svg.append(
+    el('path', { d: body, fill: 'var(--shirt)' }),
+    el('path', { d: 'M40 112H120V130H40Z', fill: 'var(--band)' }),
+    el('path', { d: 'M40 110H120M40 132H120', stroke: 'var(--trim)', 'stroke-width': 4 }),
+    el('path', { d: 'M11 75L38 86L32 103L4 92ZM149 75L122 86L128 103L156 92Z', fill: 'var(--band)' }),
+    el('path', { d: 'M58 8Q80 18 102 8', fill: 'none', stroke: 'var(--trim)', 'stroke-width': 5 })
+  );
+  const label = name.toLocaleUpperCase();
+  const t = el('text', { x: 80, y: 40, fill: '#fff', 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, style: 'font-stretch:75%' }, label);
+  if (label.length > 8) { t.setAttribute('textLength', 74); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  svg.append(t, el('text', { x: 80, y: 96, fill: '#fff', 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 800, style: 'font-stretch:75%' }, String(number)));
+  return svg;
+}
+
+function draw() {
+  const going = coming();
+  $('bring').hidden = $('aside').hidden = !going;
+  const group = people();
+  $('line').replaceChildren(...group.map(([f, l], i) => {
+    if (!sides.has(l)) sides.set(l, i % 2 ? 'habs' : 'oil');
+    const li = document.createElement('li');
+    if (group.length > lastCount && i === group.length - 1) li.className = 'new';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = sides.get(l);
+    b.setAttribute('aria-label', 'Switch sweater for ' + ((val(f) + ' ' + val(l)).trim() || (i ? 'guest ' + i : 'you')));
+    b.onclick = () => {
+      sides.set(l, sides.get(l) === 'oil' ? 'habs' : 'oil');
+      b.className = sides.get(l);
+    };
+    b.append(sweater(val(l) || val(f) || (i ? 'Guest' : 'You'), i + 1));
+    li.append(b);
+    return li;
+  }));
+  lastCount = group.length;
+  $('count').textContent = group.length === 1 ? '1 person' : group.length + ' people';
+  $('cost').textContent = '$' + group.length * PRICE;
+  $('add').hidden = rows().length >= MAX_GUESTS;
+}
+
+function addGuest() {
+  const row = document.createElement('div');
+  row.className = 'guest';
+  row.setAttribute('role', 'group');
+  row.innerHTML = '<label>First name<input type="text" maxlength="60" autocomplete="off"></label>' +
+    '<label>Last name<input type="text" maxlength="60" autocomplete="off"></label>' +
+    '<button type="button" class="quiet">Remove</button>';
+  row.querySelector('button').onclick = () => { row.remove(); $('error').hidden = true; number(); draw(); $('add').focus(); };
+  $('guests').append(row);
+  number(); draw();
+  row.querySelector('input').focus();
+}
+function number() {
+  rows().forEach((r, i) => {
+    r.setAttribute('aria-label', 'Guest ' + (i + 1));
+    r.querySelector('button').setAttribute('aria-label', 'Remove guest ' + (i + 1));
+  });
+}
+
+function fail(message, ...fields) {
+  $('error').textContent = message;
+  $('error').hidden = false;
+  fields.forEach(f => f.setAttribute('aria-invalid', 'true'));
+  if (fields[0]) fields[0].focus();
+  return false;
+}
+function check() {
+  $('error').hidden = true;
+  document.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+  const group = coming() ? people() : people().slice(0, 1);
+  const blank = group.flat().filter(f => !/\p{L}/u.test(f.value));
+  if (blank.length) return fail(blank.some(f => f === $('first') || f === $('last'))
+    ? 'Enter your first and last name.' : 'Enter a first and last name for each person, or remove the empty row.', ...blank);
+  const seen = new Set();
+  for (const [f, l] of group) {
+    const k = key(val(f), val(l));
+    if (seen.has(k)) return fail(val(f) + ' ' + val(l) + ' is listed twice. Remove one of them.', f, l);
+    seen.add(k);
+  }
+  return true;
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (!check()) return;
+  const [me, ...guests] = people().map(([f, l]) => ({ first: val(f), last: val(l) }));
+  const going = coming();
+  $('send').disabled = true;
+  $('send').textContent = 'Sending your RSVP…';
+  try {
+    // Sent as plain text because Apps Script can't answer a JSON preflight request.
+    const res = await fetch(window.RSVP_URL, {
+      method: 'POST',
+      body: JSON.stringify({ ...me, coming: going, guests: going ? guests : [], website: $('website').value })
+    });
+    const out = await res.json();
+    if (!out.ok) return void fail(out.error);
+    const n = guests.length + 1;
+    $('doneTitle').textContent = going ? "You're on the list" : 'Thanks for letting us know';
+    $('doneText').textContent = going
+      ? (n === 1 ? 'We have you down for the game. Your total is $' + PRICE + '.'
+                 : 'We have ' + n + ' people down for the game: ' + [me, ...guests].map(p => p.first + ' ' + p.last).join(', ') + '. That comes to $' + n * PRICE + ', or $' + PRICE + ' each.')
+      : "We have you down as not coming. If that changes, send another RSVP with the same name.";
+    $('donePay').hidden = !going;
+    $('form').hidden = $('aside').hidden = true;
+    $('done').hidden = false;
+    $('done').focus();
+    $('done').scrollIntoView({ block: 'center' });
+  } catch {
+    fail("Your RSVP didn't go through. Check your connection and send it again. Sending twice won't count you twice.");
+  } finally {
+    $('send').disabled = false;
+    $('send').textContent = 'Send RSVP';
+  }
+};
+$('again').onclick = () => { $('done').hidden = true; $('form').hidden = false; draw(); $('first').focus(); };
+$('add').onclick = addGuest;
+$('form').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); if (window.RSVP_URL) $('error').hidden = true; draw(); });
+draw();
+if (!window.RSVP_URL) {
+  $('send').disabled = true;
+  fail("RSVPs aren't open yet. Check back soon.");
+}
+</script>
+</body>
+</html>
