@@ -73,6 +73,8 @@ aside{position:sticky;top:1.5rem;grid-column:2;grid-row:1/span 2}
 .oil{--shirt:var(--navy);--band:var(--orange);--trim:#fff}
 .blank{--shirt:#fff;--band:#c9d6e1;--trim:#8399ad;--ink:var(--navy);--edge:#7089a0}
 .total{margin-top:1.4rem;padding-top:1rem;border-top:3px solid var(--navy);display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:1.5rem;font-stretch:88%}
+
+.mail{color:var(--navy);font-weight:650;overflow-wrap:anywhere;user-select:all}
 aside .hint{font-size:1rem;margin-top:.5rem}
 
 .done{max-width:44rem}
@@ -130,7 +132,7 @@ aside .hint{font-size:1rem;margin-top:.5rem}
     <p class="hint">Pick a sweater for each person. Not sure about someone? Leave theirs blank.</p>
     <ul class="line" id="line"></ul>
     <p class="total" aria-live="polite"><span id="count"></span><span id="cost"></span></p>
-    <p class="hint">Payment is tracked person by person. If you're paying for someone else, tell James whose $10 it covers.</p>
+    <p class="hint">E-transfer to <b class="mail">thejabronijones@proton.me</b>, or pay James another way. Paying for more than one person? Put everyone's names in the e-transfer message so each $10 is counted.</p>
   </aside>
     <div class="submit">
     <label class="trap" aria-hidden="true">Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
@@ -142,7 +144,7 @@ aside .hint{font-size:1rem;margin-top:.5rem}
   <section class="done" id="done" tabindex="-1" hidden>
     <h2 id="doneTitle"></h2>
     <p id="doneText"></p>
-    <p id="donePay">Pay James whichever way works for you.</p>
+    <p id="donePay">E-transfer to <b class="mail">thejabronijones@proton.me</b> and put the name of everyone you're paying for in the message. You can also pay James another way.</p>
     <button type="button" class="add" id="again">Change this RSVP</button>
   </section>
 </main>
