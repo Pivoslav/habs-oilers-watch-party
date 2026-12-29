@@ -80,6 +80,18 @@ aside .hint{font-size:1rem;margin-top:.5rem}
 .done{max-width:44rem}
 .done h2{font-size:clamp(2.4rem,6vw,4rem);font-stretch:75%;font-weight:800;line-height:1}
 .done p{margin-top:1rem;font-size:1.15rem}
+.done h3{margin-top:2rem}
+.done h3+p{margin-top:.3rem}
+.pay{margin-top:.9rem;background:#fff;border:1.5px solid #7089a0;border-radius:4px}
+.pay div{display:grid;grid-template-columns:5.2rem minmax(0,1fr) 5.4rem;gap:.75rem;align-items:center;padding:.6rem .6rem .6rem 1rem}
+.pay div+div{border-top:1px solid #c9d6e1}
+.pay dt{color:var(--body)}
+.pay dd{font-weight:650;overflow-wrap:anywhere}
+.pay button{min-height:2.75rem;border:0;border-radius:4px;background:var(--navy);color:#fff;font-weight:600}
+.pay button:hover{background:var(--blue)}
+.done .hint{font-size:1.0625rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:30rem){.pay div{grid-template-columns:minmax(0,1fr) 4.6rem;gap:0 .5rem;padding-left:.8rem}.pay dd{font-stretch:84%}.pay dt{grid-column:1}.pay dd{grid-column:1}.pay button{grid-column:2;grid-row:1/span 2}}
 .done .add{width:auto;padding-inline:1.4rem;margin-top:1.6rem}
 @media (max-width:52rem){form{grid-template-columns:1fr;grid-template-rows:none}aside{position:static;grid-column:1;grid-row:auto}.line{grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr))}}
 @media (max-width:30rem){.guest{grid-template-columns:1fr 1fr}.guest .quiet{grid-column:1/-1;justify-self:start;padding-block:.1rem}}
@@ -132,7 +144,7 @@ aside .hint{font-size:1rem;margin-top:.5rem}
     <p class="hint">Pick a sweater for each person. Not sure about someone? Leave theirs blank.</p>
     <ul class="line" id="line"></ul>
     <p class="total" aria-live="polite"><span id="count"></span><span id="cost"></span></p>
-    <p class="hint">E-transfer to <b class="mail">thejabronijones@proton.me</b>, or pay James another way. Paying for more than one person? Put everyone's names in the e-transfer message so each $10 is counted.</p>
+    <p class="hint">E-transfer to <b class="mail">thejabronijones@proton.me</b>, or pay James another way. After you send this, you'll get the amount and message ready to copy into your banking app.</p>
   </aside>
     <div class="submit">
     <label class="trap" aria-hidden="true">Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
@@ -144,7 +156,18 @@ aside .hint{font-size:1rem;margin-top:.5rem}
   <section class="done" id="done" tabindex="-1" hidden>
     <h2 id="doneTitle"></h2>
     <p id="doneText"></p>
-    <p id="donePay">E-transfer to <b class="mail">thejabronijones@proton.me</b> and put the name of everyone you're paying for in the message. You can also pay James another way.</p>
+    <div id="donePay">
+      <h3>Pay by e-transfer</h3>
+      <p>Open your banking app, start an <span style="white-space:nowrap">e-transfer</span> and paste these in.</p>
+      <dl class="pay">
+        <div><dt>Send to</dt><dd id="payTo">thejabronijones@proton.me</dd><button type="button" data-copy="payTo">Copy<span class="sr"> email</span></button></div>
+        <div><dt>Amount</dt><dd id="payAmount"></dd><button type="button" data-copy="payAmount">Copy<span class="sr"> amount</span></button></div>
+        <div><dt>Message</dt><dd id="payNames"></dd><button type="button" data-copy="payNames">Copy<span class="sr"> message</span></button></div>
+      </dl>
+      <p class="sr" id="copied" role="status"></p>
+      <p class="hint" id="payGroup">Not paying for everyone? Send $10 for each person you're covering and list only their names.</p>
+      <p class="hint">You can also pay James another way.</p>
+    </div>
     <button type="button" class="add" id="again">Change this RSVP</button>
   </section>
 </main>
@@ -290,6 +313,9 @@ $('form').onsubmit = async e => {
                  : 'We have ' + n + ' people down for the game: ' + [me, ...guests].map(p => p.first + ' ' + p.last).join(', ') + '. That comes to $' + n * PRICE + ', or $' + PRICE + ' each.')
       : "We have you down as not coming. If that changes, send another RSVP with the same name.";
     $('donePay').hidden = !going;
+    $('payAmount').textContent = (n * PRICE).toFixed(2);
+    $('payNames').textContent = [me, ...guests].map(p => p.first + ' ' + p.last).join(', ');
+    $('payGroup').hidden = n === 1;
     $('form').hidden = true;
     $('done').hidden = false;
     $('done').focus();
@@ -301,6 +327,20 @@ $('form').onsubmit = async e => {
     $('send').textContent = 'Send RSVP';
   }
 };
+document.querySelectorAll('[data-copy]').forEach(b => {
+  const label = b.innerHTML;
+  b.onclick = async () => {
+    const source = $(b.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      b.textContent = 'Copied';
+      $('copied').textContent = 'Copied ' + source.textContent;
+      setTimeout(() => { b.innerHTML = label; }, 1800);
+    } catch { // clipboard blocked: select the text so it can be copied by hand
+      getSelection().selectAllChildren(source);
+    }
+  };
+});
 $('again').onclick = () => { $('done').hidden = true; $('form').hidden = false; draw(); $('first').focus(); };
 $('add').onclick = addGuest;
 $('form').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); if (window.RSVP_URL) $('error').hidden = true; draw(); });
